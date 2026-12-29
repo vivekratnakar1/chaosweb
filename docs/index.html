@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChaosWeb | Autonomous Multi-Agent Resilience Simulator</title>
+    <link rel="agent-manifest" href="./agent-manifest.json" />
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { margin: 0; background: #0b0f19; color: #e2e8f0; padding: 20px; }
+        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 15px; margin-bottom: 20px; }
+        header h1 { margin: 0; color: #38bdf8; font-size: 1.6rem; }
+        header p { margin: 4px 0 0; color: #94a3b8; font-size: 0.9rem; }
+        .badge { background: #1e293b; border: 1px solid #38bdf8; color: #38bdf8; padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; }
+        .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+        @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+        .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 20px; }
+        h2 { margin-top: 0; font-size: 1.1rem; color: #f8fafc; }
+        .mesh { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 25px 0; flex-wrap: wrap; }
+        .node { flex: 1; min-width: 140px; padding: 15px; border-radius: 10px; border: 2px solid #22c55e; background: #052e16; text-align: center; transition: 0.3s; }
+        .node.degraded { border-color: #f59e0b; background: #451a03; }
+        .node.down { border-color: #ef4444; background: #450a0a; }
+        .node h3 { margin: 0 0 6px; font-size: 1rem; }
+        .node .status { display: block; font-size: 0.75rem; font-weight: bold; margin-bottom: 6px; }
+        .arrow { font-size: 1.4rem; color: #64748b; }
+        .controls { display: flex; gap: 10px; margin-top: 15px; }
+        input { flex: 1; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; }
+        button { padding: 10px 16px; border-radius: 8px; border: none; background: #0284c7; color: #fff; font-weight: 600; cursor: pointer; }
+        button:hover { background: #0369a1; }
+        .quick-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+        button.secondary { background: #1e293b; border: 1px solid #334155; font-size: 0.8rem; }
+        .log-header { display: flex; justify-content: space-between; align-items: center; }
+        #score-badge { background: #064e3b; color: #34d399; padding: 4px 10px; border-radius: 6px; font-weight: bold; font-size: 0.85rem; }
+        .terminal { background: #030712; border: 1px solid #1f2937; border-radius: 8px; height: 320px; overflow-y: auto; padding: 12px; font-family: monospace; font-size: 0.85rem; line-height: 1.5; }
+        .log { margin-bottom: 8px; }
+        .sys { color: #94a3b8; }
+        .arch { color: #38bdf8; }
+        .sab { color: #f87171; }
+        .aud { color: #4ade80; }
+    </style>
+</head>
+<body>
+<header>
+    <div>
+        <h1>⚡ ChaosWeb</h1>
+        <p>Autonomous Browser-Native Multi-Agent Chaos & Resilience Engine (Java + Open Agentic Web)</p>
+    </div>
+    <div class="badge">Open Agentic Web v1.0</div>
+</header>
+
+<main class="grid">
+    <section class="card">
+        <h2>1. Live Microservice Mesh</h2>
+        <div class="mesh">
+            <div class="node healthy" id="node-gateway">
+                <h3>API Gateway</h3>
+                <span class="status">HEALTHY (200 OK)</span>
+                <small>Latency: <b id="lat-gateway">18ms</b></small>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="node healthy" id="node-payment">
+                <h3>Payment Service</h3>
+                <span class="status">HEALTHY (200 OK)</span>
+                <small>Circuit: <b id="cb-payment">CLOSED</b></small>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="node healthy" id="node-ledger">
+                <h3>Ledger DB</h3>
+                <span class="status">HEALTHY (200 OK)</span>
+                <small>Replicas: <b>3/3</b></small>
+            </div>
+        </div>
+
+        <div class="controls">
+            <input type="text" id="agent-prompt" placeholder="Ask agents: e.g. 'Simulate 503 outage on Payment Service'" />
+            <button onclick="runAutonomousMission()">Run Agent Mission</button>
+        </div>
+        <div class="quick-btns">
+            <button class="secondary" onclick="quickMission('latency')">Inject 2500ms Latency Spike</button>
+            <button class="secondary" onclick="quickMission('503')">Simulate Payment 503 Outage</button>
+            <button class="secondary" onclick="quickMission('ddos')">Trigger 429 Rate Limit Storm</button>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="log-header">
+            <h2>2. Multi-Agent Runtime Console</h2>
+            <span id="score-badge">Resilience Score: --/100</span>
+        </div>
+        <div id="agent-logs" class="terminal">
+            <div class="log sys">[Runtime] Loaded agent-manifest.json successfully. 3 Agents ready in browser.</div>
+        </div>
+    </section>
+</main>
+
+<script src="chaos-runtime.js"></script>
+</body>
+</html>

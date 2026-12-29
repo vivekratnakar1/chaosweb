@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "name": "ChaosWeb Autonomous Resilience Network",
+  "description": "Browser-native multi-agent chaos engineering runtime backed by a Java Spring Boot resilience engine.",
+  "runtime": "./chaos-runtime.js",
+  "entrypoint": "ChaosWebRuntime",
+  "capabilities": {
+    "interoperability": true,
+    "browser_execution": true
+  },
+  "agents": [
+    {
+      "id": "architect_agent",
+      "role": "Analyzes microservice topology and identifies single points of failure.",
+      "tools": ["inspectTopology"]
+    },
+    {
+      "id": "saboteur_agent",
+      "role": "Injects HTTP 503, 429, and latency spikes into target services.",
+      "tools": ["injectFault"]
+    },
+    {
+      "id": "auditor_agent",
+      "role": "Verifies circuit breaker recovery and computes Resilience Score.",
+      "tools": ["auditRecovery"]
+    }
+  ]
+}
